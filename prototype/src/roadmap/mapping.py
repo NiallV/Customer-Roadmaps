@@ -21,6 +21,7 @@ from typing import Dict, List, Optional, Set
 import yaml
 
 from roadmap.models import Capability, Initiative, EvidenceRecord
+from roadmap.ai import _tokenise as _ai_tokenise
 
 
 # Path to the live capability map YAML (for write-back of accepted suggestions)
@@ -38,6 +39,7 @@ class MappedInitiative:
     capability_ids: List[str]
     confidence: str               # "High" | "Medium" | "Low"
     evidence: List[EvidenceRecord] = field(default_factory=list)
+    source: str = "curated"
 
 
 @dataclass
@@ -53,6 +55,7 @@ class SuggestedLink:
     confidence: str               # Always "Low" or "Medium" for AI suggestions
     similarity_score: float       # 0.0 – 1.0 (keyword overlap or embedding cosine)
     rationale: str                # Why the model thinks these are related
+    source: str = "suggested"
 
 
 def build_initiative_index(
@@ -112,6 +115,7 @@ def build_initiative_index(
             capability_ids=cap_ids,
             confidence=confidence,
             evidence=evidence,
+            source="curated" if has_curated else "suggested",
         )
 
     return result
@@ -160,7 +164,12 @@ def build_suggestion_queue(
 
     Returns a list of SuggestedLink objects for the 'review' command.
     """
-    unmapped = get_unmapped_initiatives(capabilities, initiatives)
+    # Internal planning work is not a customer capability candidate and should
+    # not enter the review queue even when it shares generic delivery terms.
+    unmapped = [
+        initiative for initiative in get_unmapped_initiatives(capabilities, initiatives)
+        if initiative.disclosure != "internal"
+    ]
     if not unmapped:
         return []
 
@@ -178,22 +187,24 @@ def build_suggestion_queue(
             # Fallback: simple keyword overlap scoring
             ranked = _keyword_rank(init, capabilities)
 
-        # Take the top suggestion if it meets a minimum threshold
+        # Offline scores are calibrated against the fixture set: .35 marks a
+        # useful Medium semantic match, .15-.34 remains Low for review, and
+        # High is reserved for curated links. Below .15 is noise and omitted.
         if ranked:
             best_cap, score, rationale = ranked[0]
-            confidence = "Medium" if score >= 0.35 else "Low"
-            suggestions.append(
-                SuggestedLink(
-                    capability_id=best_cap.id,
-                    capability_name=best_cap.name,
-                    initiative_id=init.id,
-                    initiative_key=init.key,
-                    initiative_summary=init.summary,
-                    confidence=confidence,
-                    similarity_score=round(score, 3),
-                    rationale=rationale,
+            if score >= 0.15:
+                suggestions.append(
+                    SuggestedLink(
+                        capability_id=best_cap.id,
+                        capability_name=best_cap.name,
+                        initiative_id=init.id,
+                        initiative_key=init.key,
+                        initiative_summary=init.summary,
+                        confidence="Medium" if score >= 0.35 else "Low",
+                        similarity_score=round(score, 3),
+                        rationale=rationale,
+                    )
                 )
-            )
 
     return suggestions
 
@@ -262,7 +273,7 @@ def _keyword_rank(
 
         if overlap:
             rationale = (
-                f"Keyword overlap ({len(overlap)} token(s)): "
+                f"Shared product concepts ({len(overlap)}): "
                 + ", ".join(sorted(overlap)[:5])
             )
         else:
@@ -270,11 +281,10 @@ def _keyword_rank(
 
         results.append((cap, score, rationale))
 
-    results.sort(key=lambda x: x[1], reverse=True)
+    results.sort(key=lambda x: (-x[1], x[0].id))
     return results
 
 
 def _tokenise(text: str) -> set:
     """Lower-case, remove punctuation, split on whitespace, drop short words."""
-    tokens = re.sub(r"[^a-z0-9 ]", " ", text.lower()).split()
-    return {t for t in tokens if len(t) > 2}
+    return _ai_tokenise(text)

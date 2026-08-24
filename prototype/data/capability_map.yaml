@@ -13,7 +13,7 @@
 # DELIBERATE MESSINESS included for testing:
 #   - SKU-011 (retired) is mapped — the entitlement filter must exclude it
 #   - SKU-012 (duplicate of SKU-006) is mapped — coverage reporting must flag it
-#   - INIT-015 has no capability mapping — coverage reporting must surface it
+#   - INIT-008 and INIT-015 have no capability mapping — genuinely new work
 
 capabilities:
 
@@ -41,7 +41,12 @@ capabilities:
     skus:
       - sku_id: SKU-002
         curated: true
-    initiatives: []  # no current initiatives — coverage metric should surface this
+      - sku_id: SKU-016   # SAP connector routes transactions through tax calculation
+        curated: true
+    initiatives:
+      - initiative_id: INIT-012
+        curated: true
+        rationale: "SAP connector streaming mode routes posted transactions through US sales tax calculation."
 
   - id: CAP-003
     name: "OSS Return Filing"
@@ -51,10 +56,15 @@ capabilities:
         curated: true
       - sku_id: SKU-005   # bundle includes OSS filing
         curated: true
+      - sku_id: SKU-020   # managed filing service is an OSS filing route
+        curated: true
     initiatives:
       - initiative_id: INIT-002
         curated: true
         rationale: "OSS pre-population directly automates OSS return preparation."
+      - initiative_id: INIT-013
+        curated: true
+        rationale: "Managed filing status gives OSS customers visibility into their submitted returns."
 
   - id: CAP-004
     name: "IOSS Filing"

@@ -27,6 +27,15 @@ from typing import List, Optional, Tuple
 from roadmap.models import Capability, Initiative, RoadmapItem
 
 
+# These words occur throughout Jira text and add no useful matching signal.
+STANDARD_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in",
+    "into", "is", "it", "of", "on", "or", "that", "the", "this", "to", "with",
+}
+# Product-wide terms are equally ubiquitous in this tax domain, so they are
+# configurable separately from ordinary English stopwords.
+DOMAIN_STOPWORDS = {"tax", "taxamo", "support", "service", "management"}
+
 # ---------------------------------------------------------------------------
 # Provider interface — swap this to use a different LLM
 # ---------------------------------------------------------------------------
@@ -200,12 +209,12 @@ class SimilarityEngine:
             overlap = init_tokens & cap_tokens
             score = len(overlap) / max(len(cap_tokens), 1)
             rationale = (
-                f"Keyword overlap: {', '.join(sorted(overlap)[:5])}"
+                f"Shared product concepts: {', '.join(sorted(overlap)[:5])}"
                 if overlap else "No overlap."
             )
             results.append((cap, score, rationale))
-        results.sort(key=lambda x: x[1], reverse=True)
-        return results
+        results.sort(key=lambda x: (-x[1], x[0].id))
+        return [result for result in results if result[1] > 0]
 
     def _llm_rank(
         self,
@@ -252,7 +261,10 @@ class SimilarityEngine:
 
 def _tokenise(text: str) -> set:
     tokens = re.sub(r"[^a-z0-9 ]", " ", text.lower()).split()
-    return {t for t in tokens if len(t) > 2}
+    return {
+        t for t in tokens
+        if len(t) > 2 and t not in STANDARD_STOPWORDS and t not in DOMAIN_STOPWORDS
+    }
 
 
 def get_engine() -> SimilarityEngine:

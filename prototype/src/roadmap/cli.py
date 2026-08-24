@@ -34,6 +34,7 @@ from roadmap.mapping import (
     build_suggestion_queue,
     accept_suggestion,
 )
+from roadmap.evaluate import evaluate_fixture, format_evaluation
 from roadmap.generate import generate_roadmap
 from roadmap.gaps import detect_gaps
 from roadmap.export import render_markdown, write_export
@@ -265,6 +266,7 @@ def cmd_review(args, sf, jira, confluence, capabilities):
         print(f"  Initiative: [{sug.initiative_key}] {sug.initiative_summary}")
         print(f"  Suggested capability: [{sug.capability_id}] {sug.capability_name}")
         print(f"  Confidence: {sug.confidence}  |  Similarity: {sug.similarity_score:.2f}")
+        print(f"  Source: {sug.source}")
         print(f"  Rationale: {sug.rationale}")
 
         try:
@@ -295,6 +297,7 @@ def _print_item(item, capabilities):
     print(f"│  [{item.initiative_key}] {item.summary}")
     print(f"│    Capabilities: {cap_names}")
     print(f"│    Confidence: {item.confidence}  |  Disclosure: {item.disclosure}")
+    print(f"│    Source: {item.source}")
     if item.narrative:
         print(f"│    Narrative: {item.narrative}")
     print(f"│    Evidence: {len(item.evidence)} record(s)")
@@ -335,6 +338,9 @@ def main():
     # review
     subparsers.add_parser("review", help="Review AI suggestion queue")
 
+    # evaluate
+    subparsers.add_parser("evaluate", help="Score matcher against labelled fixture mappings")
+
     args = parser.parse_args()
     sf, jira, confluence, capabilities = _build_sources()
 
@@ -344,6 +350,9 @@ def main():
         "gaps": cmd_gaps,
         "coverage": cmd_coverage,
         "review": cmd_review,
+        "evaluate": lambda args, sf, jira, confluence, capabilities: print(
+            format_evaluation(evaluate_fixture(capabilities, jira.get_initiatives()))
+        ),
     }
 
     dispatch[args.command](args, sf, jira, confluence, capabilities)

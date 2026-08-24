@@ -1,0 +1,27 @@
+# Hand-labelled fixture set. Positive pairs are expected to resolve; negative
+# pairs must never be asserted by the matcher.
+pairs:
+  - initiative_id: INIT-001
+    capability_id: CAP-001
+    correct: true
+  - initiative_id: INIT-002
+    capability_id: CAP-003
+    correct: true
+  - initiative_id: INIT-006
+    capability_id: CAP-006
+    correct: true
+  - initiative_id: INIT-008
+    capability_id: CAP-002
+    correct: false
+  - initiative_id: INIT-012
+    capability_id: CAP-002
+    correct: true
+  - initiative_id: INIT-013
+    capability_id: CAP-003
+    correct: true
+  - initiative_id: INIT-016
+    capability_id: CAP-005
+    correct: true
+expected_unsuggested:
+  - initiative_id: INIT-008
+  - initiative_id: INIT-015

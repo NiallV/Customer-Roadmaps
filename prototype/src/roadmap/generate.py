@@ -130,6 +130,7 @@ def generate_roadmap(
             confidence=confidence,
             evidence=item_evidence,
             narrative="",  # AI fills this below — nothing else changes
+            source=mapped.source,
         )
         items.append(item)
 

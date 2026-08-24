@@ -202,3 +202,4 @@ class RoadmapItem:
     confidence: str               # "High" | "Medium" | "Low"
     evidence: List[EvidenceRecord] = field(default_factory=list)
     narrative: str = ""           # AI-generated (optional); reviewed before customer export
+    source: str = "curated"       # "curated" deterministic link or "suggested" AI link
