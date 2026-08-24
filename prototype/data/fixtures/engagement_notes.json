@@ -1,0 +1,92 @@
+[
+  {
+    "Id": "NOTE-001",
+    "AccountId": "ACC-001",
+    "AuthorEmail": "sarah.jones@taxamo-internal.example",
+    "Date": "2026-07-15",
+    "Type": "QBR",
+    "Subject": "Q2 2026 QBR — Meridian Retail Group",
+    "Body": "Customer raised concerns about OSS filing timeline for Q3 return. They want automated pre-population from transaction data. Also asked about real-time EU VAT rate updates — they're running nightly refreshes which causes issues when a rate changes intra-day. Strong interest in advanced reporting capability, especially cross-jurisdiction liability view."
+  },
+  {
+    "Id": "NOTE-002",
+    "AccountId": "ACC-001",
+    "AuthorEmail": "sarah.jones@taxamo-internal.example",
+    "Date": "2026-06-03",
+    "Type": "Call",
+    "Subject": "Follow-up: VAT ID validation SLA",
+    "Body": "Technical team concerned about the 48-hour VIES lookup window. Asked specifically about real-time VAT number validation. Mentioned they process ~12,000 cross-border transactions per day and stale data is causing exception rates to spike."
+  },
+  {
+    "Id": "NOTE-003",
+    "AccountId": "ACC-002",
+    "AuthorEmail": "tom.baker@taxamo-internal.example",
+    "Date": "2026-07-22",
+    "Type": "QBR",
+    "Subject": "Q2 2026 QBR — Zenith Financial Services",
+    "Body": "Zenith flagged audit trail as a board-level priority following a regulatory inquiry. Need GDPR-compliant data lineage export before year-end. Also keen on the SAP S/4HANA streaming connector — their batch posting volume is over 500k transactions per night. No current interest in APAC modules."
+  },
+  {
+    "Id": "NOTE-004",
+    "AccountId": "ACC-002",
+    "AuthorEmail": "tom.baker@taxamo-internal.example",
+    "Date": "2026-05-14",
+    "Type": "Call",
+    "Subject": "SAP connector streaming mode — technical deep dive",
+    "Body": "Met with Zenith enterprise architect. They want fire-and-forget tax call mode for bulk posting. Current synchronous mode adds 200ms per posting and blocks their overnight batch. Streaming capability would unblock their SAP migration project."
+  },
+  {
+    "Id": "NOTE-005",
+    "AccountId": "ACC-003",
+    "AuthorEmail": "priya.sharma@taxamo-internal.example",
+    "Date": "2026-07-10",
+    "Type": "QBR",
+    "Subject": "Q2 2026 QBR — NovaTech Solutions",
+    "Body": "NovaTech's main ask is APAC GST expansion, specifically the ATO BAS pre-fill. They're currently doing this manually and it's 2 days per quarter. Also interested in tax ID validation improvements for their APAC customer base. Mentioned competitors offering NZ and Singapore GST support."
+  },
+  {
+    "Id": "NOTE-006",
+    "AccountId": "ACC-007",
+    "AuthorEmail": "tom.baker@taxamo-internal.example",
+    "Date": "2026-07-18",
+    "Type": "QBR",
+    "Subject": "Q2 2026 QBR — Castlerock Insurance",
+    "Body": "IPT expansion to Eastern Europe is critical for Castlerock. They're entering the Polish and Romanian markets in Q1 2027 and need IPT calculation live before then. Also raised advanced reporting — they want jurisdiction-level IPT liability split for their actuarial team. Asked about exemption certificate management for insurance products."
+  },
+  {
+    "Id": "NOTE-007",
+    "AccountId": "ACC-008",
+    "AuthorEmail": "carlos.m@taxamo-internal.example",
+    "Date": "2026-06-28",
+    "Type": "Call",
+    "Subject": "Carbon tax compliance roadmap discussion",
+    "Body": "Solaris Energy specifically asked about EU ETS and UK ETS carbon levy support. They need this for their Q1 2027 UK compliance obligations. No competitor currently offers this. Mentioned they'd expand their contract significantly if we can deliver."
+  },
+  {
+    "Id": "NOTE-008",
+    "AccountId": "ACC-010",
+    "AuthorEmail": "sarah.jones@taxamo-internal.example",
+    "Date": "2026-07-30",
+    "Type": "QBR",
+    "Subject": "Q2 2026 QBR — Stratford Healthcare Group",
+    "Body": "Healthcare VAT exemption taxonomy is the top priority. Their team manually classifies 400+ medical device SKUs per quarter. The expanded classification tree (EU MDR aligned) would be transformative for them. Also keen on audit trail export for their NHS compliance obligations. Raised the idea of AI-assisted exemption validation but want to understand the confidence model first."
+  },
+  {
+    "Id": "NOTE-009",
+    "AccountId": "ACC-009",
+    "AuthorEmail": "priya.sharma@taxamo-internal.example",
+    "Date": "2026-07-05",
+    "Type": "Call",
+    "Subject": "OSS managed filing update",
+    "Body": "Crescent want visibility into their managed filing service status — the current email-based update process is not meeting their SLA expectations. Self-service portal is the main ask. Also mentioned OSS pre-population would save them time on their own internal review before we file."
+  },
+  {
+    "Id": "NOTE-010",
+    "AccountId": "ACC-005",
+    "AuthorEmail": "sarah.jones@taxamo-internal.example",
+    "Date": "2026-07-20",
+    "Type": "QBR",
+    "Subject": "Q2 2026 QBR — BlueSky Logistics",
+    "Body": "BlueSky operating in 40 jurisdictions, needs the cross-jurisdiction liability dashboard urgently. Their current manual consolidation takes 5 days per quarter. Audit trail export is also a priority — they had an external audit last year. Interested in marketplace facilitator module for their freight forwarding subsidiary. Enquired about EU VAT rate update frequency."
+  }
+]

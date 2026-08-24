@@ -1,0 +1,6 @@
+[
+  {"Id": "REL-001", "Name": "2026 Q3", "Quarter": "2026 Q3", "ReleaseDate": "2026-09-30", "Status": "In Progress", "Description": "Q3 2026 release train"},
+  {"Id": "REL-002", "Name": "2026 Q4", "Quarter": "2026 Q4", "ReleaseDate": "2026-12-31", "Status": "Planned", "Description": "Q4 2026 release train"},
+  {"Id": "REL-003", "Name": "2027 Q1", "Quarter": "2027 Q1", "ReleaseDate": "2027-03-31", "Status": "Planned", "Description": "Q1 2027 release train"},
+  {"Id": "REL-004", "Name": "2027 Q2", "Quarter": "2027 Q2", "ReleaseDate": "2027-06-30", "Status": "Planned", "Description": "Q2 2027 release train"}
+]

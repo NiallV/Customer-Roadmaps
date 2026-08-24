@@ -1,0 +1,112 @@
+[
+  {
+    "Id": "ACC-001",
+    "Name": "Meridian Retail Group",
+    "Segment__c": "enterprise",
+    "Region__c": "EMEA",
+    "AnnualRevenue": 85000000,
+    "Industry": "Retail",
+    "CSM__c": "sarah.jones@taxamo-internal.example",
+    "RenewalDate__c": "2027-03-31",
+    "StrategicObjectives__c": "Expand into EU markets, automate VAT compliance, reduce manual tax filings"
+  },
+  {
+    "Id": "ACC-002",
+    "Name": "Zenith Financial Services",
+    "Segment__c": "enterprise",
+    "Region__c": "EMEA",
+    "AnnualRevenue": 210000000,
+    "Industry": "Financial Services",
+    "CSM__c": "tom.baker@taxamo-internal.example",
+    "RenewalDate__c": "2026-12-31",
+    "StrategicObjectives__c": "Digital-first tax operations, cross-border transaction compliance"
+  },
+  {
+    "Id": "ACC-003",
+    "Name": "NovaTech Solutions",
+    "Segment__c": "mid-market",
+    "Region__c": "APAC",
+    "AnnualRevenue": 32000000,
+    "Industry": "Technology",
+    "CSM__c": "priya.sharma@taxamo-internal.example",
+    "RenewalDate__c": "2027-06-30",
+    "StrategicObjectives__c": "Simplify GST compliance across APAC, API-first integration"
+  },
+  {
+    "Id": "ACC-004",
+    "Name": "Hargreaves Publishing Ltd",
+    "Segment__c": "mid-market",
+    "Region__c": "EMEA",
+    "AnnualRevenue": 18000000,
+    "Industry": "Media",
+    "CSM__c": "tom.baker@taxamo-internal.example",
+    "RenewalDate__c": "2027-01-31",
+    "StrategicObjectives__c": "Streamline digital goods VAT for e-commerce"
+  },
+  {
+    "Id": "ACC-005",
+    "Name": "BlueSky Logistics",
+    "Segment__c": "enterprise",
+    "Region__c": "Americas",
+    "AnnualRevenue": 120000000,
+    "Industry": "Logistics",
+    "CSM__c": "sarah.jones@taxamo-internal.example",
+    "RenewalDate__c": "2027-09-30",
+    "StrategicObjectives__c": "Unified tax reporting across 40 jurisdictions"
+  },
+  {
+    "Id": "ACC-006",
+    "Name": "Pinnacle E-commerce",
+    "Segment__c": "mid-market",
+    "Region__c": "Americas",
+    "AnnualRevenue": 27000000,
+    "Industry": "E-commerce",
+    "CSM__c": "carlos.m@taxamo-internal.example",
+    "RenewalDate__c": "2026-11-30",
+    "StrategicObjectives__c": "Real-time tax calculation for marketplace sellers"
+  },
+  {
+    "Id": "ACC-007",
+    "Name": "Castlerock Insurance",
+    "Segment__c": "enterprise",
+    "Region__c": "EMEA",
+    "AnnualRevenue": 340000000,
+    "Industry": "Insurance",
+    "CSM__c": "tom.baker@taxamo-internal.example",
+    "RenewalDate__c": "2027-12-31",
+    "StrategicObjectives__c": "Automate IPT across 15 EU jurisdictions"
+  },
+  {
+    "Id": "ACC-008",
+    "Name": "Solaris Energy Corp",
+    "Segment__c": "mid-market",
+    "Region__c": "Americas",
+    "AnnualRevenue": 45000000,
+    "Industry": "Energy",
+    "CSM__c": "carlos.m@taxamo-internal.example",
+    "RenewalDate__c": "2027-03-31",
+    "StrategicObjectives__c": "Carbon credit compliance, energy sector tax automation"
+  },
+  {
+    "Id": "ACC-009",
+    "Name": "Crescent Marketplace",
+    "Segment__c": "mid-market",
+    "Region__c": "EMEA",
+    "AnnualRevenue": 22000000,
+    "Industry": "E-commerce",
+    "CSM__c": "priya.sharma@taxamo-internal.example",
+    "RenewalDate__c": "2027-04-30",
+    "StrategicObjectives__c": "OSS registration support, marketplace VAT obligations"
+  },
+  {
+    "Id": "ACC-010",
+    "Name": "Stratford Healthcare Group",
+    "Segment__c": "enterprise",
+    "Region__c": "EMEA",
+    "AnnualRevenue": 95000000,
+    "Industry": "Healthcare",
+    "CSM__c": "sarah.jones@taxamo-internal.example",
+    "RenewalDate__c": "2028-01-31",
+    "StrategicObjectives__c": "Healthcare VAT exemption management, audit-ready reporting"
+  }
+]

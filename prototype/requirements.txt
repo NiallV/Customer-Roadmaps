@@ -1,0 +1,13 @@
+# Prototype dependencies — kept minimal intentionally.
+# Standard library is used for everything except YAML parsing and (optional) LLM calls.
+
+# YAML parsing for capability_map.yaml
+PyYAML>=6.0
+
+# Optional: enable AI narrative generation and LLM-based capability ranking.
+# The prototype runs fully without this (keyword fallback is the default).
+# Install with: pip install openai
+# openai>=1.0.0   # uncomment to enable
+
+# Testing
+pytest>=7.4
