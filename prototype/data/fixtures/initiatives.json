@@ -180,4 +180,17 @@
     "Labels": ["ai", "filing", "predictive"],
     "_note": "DELIBERATE MESSINESS: no capability mapping — tests coverage reporting"
   }
+  ,
+  {
+    "Id": "INIT-016",
+    "Key": "TAX-1016",
+    "Summary": "Cross-jurisdiction liability export for finance teams",
+    "Description": "Provide a downloadable view of transaction liability totals by jurisdiction and legal entity for month-end review.",
+    "Status": "Under Consideration",
+    "Disclosure": "public",
+    "Components": ["Reporting"],
+    "FixVersion": "2027.Q2",
+    "Priority": "Low",
+    "Labels": ["liability", "export", "finance"]
+  }
 ]

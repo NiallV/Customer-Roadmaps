@@ -37,6 +37,9 @@ python -m roadmap coverage
 
 # Review AI-suggested capability→initiative links (accept/reject)
 python -m roadmap review
+
+# Evaluate matching precision, recall, and deliberate omissions
+python -m roadmap evaluate
 ```
 
 **Run the tests:**
@@ -64,6 +67,14 @@ Without the key, the prototype falls back to deterministic keyword matching — 
 5. **Evidence is carried inline** — every item shows which Salesforce entitlement, Jira initiative, and engagement note backs it up.
 6. **AI only writes narratives** — it cannot change which items appear, their dates, or their confidence bands. Run the tests to see this guaranteed in code.
 
+### Resolution order
+
+Roadmap links are resolved deterministically first: active SKU entitlements are
+looked up through the curated SKU→capability→initiative map. Only initiatives
+with no curated path are offered to the offline/LLM suggestion layer, and every
+resolved link is labelled `curated` or `suggested`. The `evaluate` command runs
+the matcher against the hand-labelled fixture set in `tests/eval/`.
+
 ---
 
 ## Confidence bands
@@ -71,8 +82,8 @@ Without the key, the prototype falls back to deterministic keyword matching — 
 | Band | What it means |
 |---|---|
 | **High** | Curated human-approved link — completely trustworthy |
-| **Medium** | Curated mapping exists but some evidence is partial |
-| **Low** | AI-suggested only, not yet reviewed — excluded from customer export |
+| **Medium** | Curated mapping exists, or a strong semantic suggestion (review required) |
+| **Low** | Weak semantic suggestion (review required) — excluded from customer export |
 
 ---
 
