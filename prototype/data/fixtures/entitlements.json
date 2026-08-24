@@ -1,0 +1,41 @@
+[
+  {"Id": "ENT-001", "ContractId": "CON-001", "SkuId": "SKU-001", "Quantity": 1, "Status": "Active", "StartDate": "2024-04-01", "EndDate": "2027-03-31"},
+  {"Id": "ENT-002", "ContractId": "CON-001", "SkuId": "SKU-003", "Quantity": 1, "Status": "Active", "StartDate": "2024-04-01", "EndDate": "2027-03-31"},
+  {"Id": "ENT-003", "ContractId": "CON-001", "SkuId": "SKU-006", "Quantity": 1, "Status": "Active", "StartDate": "2024-04-01", "EndDate": "2027-03-31"},
+  {"Id": "ENT-004", "ContractId": "CON-001", "SkuId": "SKU-018", "Quantity": 1, "Status": "Active", "StartDate": "2024-04-01", "EndDate": "2027-03-31"},
+  {"Id": "ENT-005", "ContractId": "CON-001", "SkuId": "SKU-011", "Quantity": 1, "Status": "Active", "StartDate": "2024-04-01", "EndDate": "2027-03-31", "_note": "DELIBERATE MESSINESS: Retired SKU still on active contract"},
+
+  {"Id": "ENT-006", "ContractId": "CON-002", "SkuId": "SKU-005", "Quantity": 1, "Status": "Active", "StartDate": "2024-01-01", "EndDate": "2026-12-31"},
+  {"Id": "ENT-007", "ContractId": "CON-002", "SkuId": "SKU-007", "Quantity": 1, "Status": "Active", "StartDate": "2024-01-01", "EndDate": "2026-12-31"},
+  {"Id": "ENT-008", "ContractId": "CON-002", "SkuId": "SKU-008", "Quantity": 1, "Status": "Active", "StartDate": "2024-01-01", "EndDate": "2026-12-31"},
+  {"Id": "ENT-009", "ContractId": "CON-002", "SkuId": "SKU-016", "Quantity": 1, "Status": "Active", "StartDate": "2024-01-01", "EndDate": "2026-12-31"},
+
+  {"Id": "ENT-010", "ContractId": "CON-003", "SkuId": "SKU-014", "Quantity": 1, "Status": "Active", "StartDate": "2024-07-01", "EndDate": "2027-06-30"},
+  {"Id": "ENT-011", "ContractId": "CON-003", "SkuId": "SKU-018", "Quantity": 1, "Status": "Active", "StartDate": "2024-07-01", "EndDate": "2027-06-30"},
+
+  {"Id": "ENT-012", "ContractId": "CON-004", "SkuId": "SKU-001", "Quantity": 1, "Status": "Active", "StartDate": "2024-02-01", "EndDate": "2027-01-31"},
+  {"Id": "ENT-013", "ContractId": "CON-004", "SkuId": "SKU-004", "Quantity": 1, "Status": "Active", "StartDate": "2024-02-01", "EndDate": "2027-01-31"},
+
+  {"Id": "ENT-014", "ContractId": "CON-005", "SkuId": "SKU-002", "Quantity": 1, "Status": "Active", "StartDate": "2024-10-01", "EndDate": "2027-09-30"},
+  {"Id": "ENT-015", "ContractId": "CON-005", "SkuId": "SKU-005", "Quantity": 1, "Status": "Active", "StartDate": "2024-10-01", "EndDate": "2027-09-30"},
+  {"Id": "ENT-016", "ContractId": "CON-005", "SkuId": "SKU-006", "Quantity": 1, "Status": "Active", "StartDate": "2024-10-01", "EndDate": "2027-09-30"},
+  {"Id": "ENT-017", "ContractId": "CON-005", "SkuId": "SKU-007", "Quantity": 1, "Status": "Active", "StartDate": "2024-10-01", "EndDate": "2027-09-30"},
+
+  {"Id": "ENT-018", "ContractId": "CON-006", "SkuId": "SKU-009", "Quantity": 1, "Status": "Active", "StartDate": "2023-12-01", "EndDate": "2026-11-30"},
+  {"Id": "ENT-019", "ContractId": "CON-006", "SkuId": "SKU-001", "Quantity": 1, "Status": "Active", "StartDate": "2023-12-01", "EndDate": "2026-11-30"},
+
+  {"Id": "ENT-020", "ContractId": "CON-007", "SkuId": "SKU-010", "Quantity": 1, "Status": "Active", "StartDate": "2024-01-01", "EndDate": "2027-12-31"},
+  {"Id": "ENT-021", "ContractId": "CON-007", "SkuId": "SKU-005", "Quantity": 1, "Status": "Active", "StartDate": "2024-01-01", "EndDate": "2027-12-31"},
+  {"Id": "ENT-022", "ContractId": "CON-007", "SkuId": "SKU-007", "Quantity": 1, "Status": "Active", "StartDate": "2024-01-01", "EndDate": "2027-12-31"},
+
+  {"Id": "ENT-023", "ContractId": "CON-008", "SkuId": "SKU-015", "Quantity": 1, "Status": "Active", "StartDate": "2024-04-01", "EndDate": "2027-03-31"},
+  {"Id": "ENT-024", "ContractId": "CON-008", "SkuId": "SKU-002", "Quantity": 1, "Status": "Active", "StartDate": "2024-04-01", "EndDate": "2027-03-31"},
+
+  {"Id": "ENT-025", "ContractId": "CON-009", "SkuId": "SKU-001", "Quantity": 1, "Status": "Active", "StartDate": "2024-05-01", "EndDate": "2027-04-30"},
+  {"Id": "ENT-026", "ContractId": "CON-009", "SkuId": "SKU-003", "Quantity": 1, "Status": "Active", "StartDate": "2024-05-01", "EndDate": "2027-04-30"},
+  {"Id": "ENT-027", "ContractId": "CON-009", "SkuId": "SKU-020", "Quantity": 1, "Status": "Active", "StartDate": "2024-05-01", "EndDate": "2027-04-30"},
+
+  {"Id": "ENT-028", "ContractId": "CON-010", "SkuId": "SKU-019", "Quantity": 1, "Status": "Active", "StartDate": "2025-02-01", "EndDate": "2028-01-31"},
+  {"Id": "ENT-029", "ContractId": "CON-010", "SkuId": "SKU-007", "Quantity": 1, "Status": "Active", "StartDate": "2025-02-01", "EndDate": "2028-01-31"},
+  {"Id": "ENT-030", "ContractId": "CON-010", "SkuId": "SKU-006", "Quantity": 1, "Status": "Active", "StartDate": "2025-02-01", "EndDate": "2028-01-31"}
+]

@@ -1,0 +1,12 @@
+[
+  {"Id": "EPIC-001", "InitiativeId": "INIT-001", "Key": "TAX-1001-E1", "Summary": "Cache warm-up and invalidation strategy", "FixVersion": "2026.Q3", "Status": "In Progress"},
+  {"Id": "EPIC-002", "InitiativeId": "INIT-001", "Key": "TAX-1001-E2", "Summary": "Rate table versioning API", "FixVersion": "2026.Q3", "Status": "In Progress"},
+  {"Id": "EPIC-003", "InitiativeId": "INIT-002", "Key": "TAX-1002-E1", "Summary": "Transaction aggregation pipeline", "FixVersion": "2026.Q4", "Status": "Planned"},
+  {"Id": "EPIC-004", "InitiativeId": "INIT-002", "Key": "TAX-1002-E2", "Summary": "Return template renderer", "FixVersion": "2026.Q4", "Status": "Planned"},
+  {"Id": "EPIC-005", "InitiativeId": "INIT-005", "Key": "TAX-1005-E1", "Summary": "ATO API authentication layer", "FixVersion": "2026.Q3", "Status": "Planned"},
+  {"Id": "EPIC-006", "InitiativeId": "INIT-006", "Key": "TAX-1006-E1", "Summary": "Lineage metadata schema", "FixVersion": "2026.Q3", "Status": "In Progress"},
+  {"Id": "EPIC-007", "InitiativeId": "INIT-007", "Key": "TAX-1007-E1", "Summary": "Rate table loader for 5 new countries", "FixVersion": "2026.Q4", "Status": "Planned"},
+  {"Id": "EPIC-008", "InitiativeId": "INIT-011", "Key": "TAX-1011-E1", "Summary": "Jurisdiction aggregation query engine", "FixVersion": "2026.Q4", "Status": "Planned"},
+  {"Id": "EPIC-009", "InitiativeId": "INIT-010", "Key": "TAX-1010-E1", "Summary": "VIES REST adapter", "FixVersion": "2026.Q3", "Status": "In Progress"},
+  {"Id": "EPIC-010", "InitiativeId": "INIT-014", "Key": "TAX-1014-E1", "Summary": "Microservice scaffolding and CI pipeline", "FixVersion": "2026.Q3", "Status": "In Progress"}
+]

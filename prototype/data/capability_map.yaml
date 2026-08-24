@@ -1,0 +1,160 @@
+# Capability Map
+# This is the ONE new artefact introduced by the prototype — it bridges the commercial
+# catalogue (SKUs) and the delivery backlog (Jira initiatives).
+#
+# Each capability has:
+#   - id:           unique identifier (CAP-xxx)
+#   - name:         customer-facing name (plain language, not Jira jargon)
+#   - description:  one sentence explaining what the customer can DO with this capability
+#   - skus:         list of SKU IDs that entitle this capability
+#   - initiatives:  list of Jira initiative IDs that advance this capability
+#                   (curated = true means a human has reviewed and approved the link)
+#
+# DELIBERATE MESSINESS included for testing:
+#   - SKU-011 (retired) is mapped — the entitlement filter must exclude it
+#   - SKU-012 (duplicate of SKU-006) is mapped — coverage reporting must flag it
+#   - INIT-015 has no capability mapping — coverage reporting must surface it
+
+capabilities:
+
+  - id: CAP-001
+    name: "Real-Time EU VAT Calculation"
+    description: "Calculate VAT liability for EU transactions instantly via API, with up-to-date rates for all 27 member states."
+    skus:
+      - sku_id: SKU-001
+        curated: true
+      - sku_id: SKU-005   # bundle includes EU VAT calc
+        curated: true
+      - sku_id: SKU-011   # retired SKU — still mapped but entitlement filter removes it
+        curated: true
+    initiatives:
+      - initiative_id: INIT-001
+        curated: true
+        rationale: "Rate table refresh directly improves calculation freshness and latency."
+      - initiative_id: INIT-014
+        curated: false
+        rationale: "Internal microservice rewrite underpins calculation engine — internal only."
+
+  - id: CAP-002
+    name: "US Sales Tax Calculation"
+    description: "Calculate US state and local sales tax for transactions across all US jurisdictions."
+    skus:
+      - sku_id: SKU-002
+        curated: true
+    initiatives: []  # no current initiatives — coverage metric should surface this
+
+  - id: CAP-003
+    name: "OSS Return Filing"
+    description: "Prepare and submit EU One-Stop-Shop VAT returns automatically from transaction data."
+    skus:
+      - sku_id: SKU-003
+        curated: true
+      - sku_id: SKU-005   # bundle includes OSS filing
+        curated: true
+    initiatives:
+      - initiative_id: INIT-002
+        curated: true
+        rationale: "OSS pre-population directly automates OSS return preparation."
+
+  - id: CAP-004
+    name: "IOSS Filing"
+    description: "Submit Import One-Stop-Shop returns for non-EU sellers shipping into the EU."
+    skus:
+      - sku_id: SKU-004
+        curated: true
+    initiatives: []  # no Q1–Q2 delivery planned; intentional gap
+
+  - id: CAP-005
+    name: "Advanced Reporting & Dashboards"
+    description: "Jurisdiction-level tax liability reporting, aggregated dashboards, and downloadable reports with full audit trails."
+    skus:
+      - sku_id: SKU-006
+        curated: true
+      - sku_id: SKU-012  # duplicate SKU — duplicate of SKU-006, coverage report should flag
+        curated: true
+      - sku_id: SKU-005  # bundle includes advanced reporting via SKU-012 component
+        curated: true
+    initiatives:
+      - initiative_id: INIT-011
+        curated: true
+        rationale: "Cross-jurisdiction liability dashboard is the primary new reporting surface."
+
+  - id: CAP-006
+    name: "Audit Trail & Reconciliation"
+    description: "Full transaction-level audit log with GDPR-compliant data lineage export and reconciliation outputs."
+    skus:
+      - sku_id: SKU-007
+        curated: true
+    initiatives:
+      - initiative_id: INIT-006
+        curated: true
+        rationale: "GDPR lineage export initiative directly extends the audit trail capability."
+
+  - id: CAP-007
+    name: "High-Volume API Access"
+    description: "API tier supporting over 1 million transactions per month with SLA-backed uptime and throughput guarantees."
+    skus:
+      - sku_id: SKU-008
+        curated: true
+    initiatives:
+      - initiative_id: INIT-014
+        curated: false
+        rationale: "Microservice rewrite improves platform throughput — benefit is indirect."
+
+  - id: CAP-008
+    name: "Marketplace Facilitator Tax"
+    description: "Collect, split, and remit tax on behalf of marketplace sellers, including multi-seller settlement scenarios."
+    skus:
+      - sku_id: SKU-009
+        curated: true
+    initiatives:
+      - initiative_id: INIT-004
+        curated: true
+        rationale: "Multi-seller settlement epic directly extends marketplace facilitator capability."
+
+  - id: CAP-009
+    name: "Insurance Premium Tax (IPT)"
+    description: "Calculate and file Insurance Premium Tax across EU jurisdictions."
+    skus:
+      - sku_id: SKU-010
+        curated: true
+    initiatives:
+      - initiative_id: INIT-007
+        curated: true
+        rationale: "IPT rate engine expansion adds 5 new country markets directly."
+
+  - id: CAP-010
+    name: "APAC GST Compliance"
+    description: "Calculate and file GST for Australia, New Zealand, and Singapore, including ATO BAS pre-fill."
+    skus:
+      - sku_id: SKU-014
+        curated: true
+    initiatives:
+      - initiative_id: INIT-005
+        curated: true
+        rationale: "ATO BAS integration is the headline deliverable for APAC GST."
+
+  - id: CAP-011
+    name: "Global Tax ID Validation"
+    description: "Real-time validation of VAT registration numbers and Tax Identification Numbers across 60+ countries."
+    skus:
+      - sku_id: SKU-018
+        curated: true
+    initiatives:
+      - initiative_id: INIT-010
+        curated: true
+        rationale: "VIES real-time integration directly upgrades the Tax ID validation service."
+
+  - id: CAP-012
+    name: "Healthcare VAT Exemption Management"
+    description: "Automated VAT exemption classification for medical devices and pharmaceutical products, aligned with EU MDR."
+    skus:
+      - sku_id: SKU-019
+        curated: true
+    initiatives:
+      - initiative_id: INIT-009
+        curated: true
+        rationale: "Medical device taxonomy expansion directly grows the exemption classification surface."
+      - initiative_id: INIT-003
+        curated: false
+        rationale: "AI-assisted certificate validation has partial overlap with healthcare exemption workflow."
